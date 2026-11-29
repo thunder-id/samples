@@ -39,6 +39,7 @@ Architectures that span more than one app.
 | Sample | Release | Description |
 |---|---|---|
 | [`bff-react-express`](patterns/bff-react-express) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/patterns/bff-react-express/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fpatterns%2Fbff-react-express&expanded=true) | React app that signs in through an Express Backend for Frontend, with back-channel logout |
+| [`redis-session-store-nextjs`](patterns/redis-session-store-nextjs) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/patterns/redis-session-store-nextjs/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fpatterns%2Fredis-session-store-nextjs&expanded=true) | Next.js instances that share sessions kept in Redis, with a session cookie that holds only a reference |
 
 ### Self-service
 

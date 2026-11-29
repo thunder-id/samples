@@ -1,0 +1,33 @@
+{
+  "name": "@thunderid/redis-session-store-nextjs-sample",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "redis": "docker run -d --name redis-session-store-nextjs-redis -p 6379:6379 redis:7.4-alpine",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "start:second": "next start -p 3001"
+  },
+  "dependencies": {
+    "@thunderid/nextjs": "latest",
+    "@thunderid/node": "latest",
+    "ioredis": "^6.1.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "dompurify": "3.5.1",
+    "postcss": "8.5.23"
+  },
+  "allowScripts": {
+    "core-js": false
+  }
+}
