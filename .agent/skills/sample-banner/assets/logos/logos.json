@@ -53,5 +53,10 @@
     "file": "better-auth.svg",
     "boxStyle": "background:linear-gradient(145deg,#0a0a0a,#181818);box-shadow:0 0 32px rgba(255,255,255,0.08),inset 0 1px 0 rgba(255,255,255,0.1);",
     "source": "repo-banners (official Better Auth mark)"
+  },
+  "redis": {
+    "file": "redis.svg",
+    "boxStyle": "background:linear-gradient(145deg,#1e0807,#2a0c0a);box-shadow:0 0 32px rgba(198,48,43,0.25),inset 0 1px 0 rgba(255,255,255,0.07);",
+    "source": "Redis mark as supplied by the ThunderID team (official Redis logo colors #C6302B / #912626)"
   }
 }

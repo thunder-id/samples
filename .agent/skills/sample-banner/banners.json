@@ -145,6 +145,18 @@
       "desc": "A React app that signs in through an Express BFF, which keeps tokens on the server with @thunderid/express and handles back-channel logout."
     },
     {
+      "path": "patterns/redis-session-store-nextjs",
+      "alt": "ThunderID Next.js Redis Session Store Sample",
+      "badge": "PATTERN",
+      "logo": [
+        "nextjs",
+        "redis"
+      ],
+      "title": "Next.js <accent>+ Redis Sessions</accent>",
+      "accent": "#FFFFFF",
+      "desc": "Next.js instances that share sessions kept in Redis with @thunderid/nextjs, so the cookie holds only a reference and a session can end from the server."
+    },
+    {
       "path": "self-service/myaccount-react",
       "alt": "ThunderID My Account Sample",
       "badge": "SELF-SERVICE SAMPLE",

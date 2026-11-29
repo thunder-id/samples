@@ -54,8 +54,12 @@ const repoBanner = () => `
   </div>`;
 
 const sampleBanner = s => {
-  const logo = logos[s.logo];
-  if (!logo) throw new Error(`${s.path}: unknown logo "${s.logo}"`);
+  // `logo` names one technology logo, or several for a sample built on more than one (Next.js + Redis).
+  const techLogos = [].concat(s.logo).map(key => {
+    const logo = logos[key];
+    if (!logo) throw new Error(`${s.path}: unknown logo "${key}"`);
+    return logo;
+  });
   return `
   <div class="banner">
     <div class="layer layer-gradient"></div>
@@ -66,8 +70,10 @@ const sampleBanner = s => {
       <div class="badge">${svg.check} ${s.badge}</div>
       <div class="logos-row">
         <div class="logo-box logo-thunder">${svg.mark}</div>
-        <span class="plus-sign">+</span>
-        <div class="logo-box" style="${logo.boxStyle}">${read('assets/logos', logo.file)}</div>
+        ${techLogos
+          .map(logo => `<span class="plus-sign">+</span>
+        <div class="logo-box" style="${logo.boxStyle}">${read('assets/logos', logo.file)}</div>`)
+          .join('\n        ')}
       </div>
       <div class="pkg-name">${title(s.title, s.accent)}</div>
       <div class="pkg-desc">${s.desc}</div>
