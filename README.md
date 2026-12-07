@@ -65,6 +65,14 @@ Apps that serve many business customers, each one an organization of its own.
 |---|---|---|
 | [`wayfinder-enterprise-nextjs`](b2b/wayfinder-enterprise-nextjs) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*wayfinder-enterprise-nextjs/v*)](https://github.com/thunder-id/samples/releases?q=wayfinder-enterprise-nextjs&expanded=true) | Next.js travel management app where companies sign up as organizations, manage their team and plug in their own identity provider |
 
+### Agent ID
+
+Apps where AI agents get identities of their own and act for users.
+
+| Sample | Release | Description |
+|---|---|---|
+| [`personal-agents`](agent-id/personal-agents) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*personal-agents/v*)](https://github.com/thunder-id/samples/releases?q=personal-agents&expanded=true) | Goodfind, a Vue online shop where customers register their own AI assistant, approve it from an invite link, choose whether it may place orders, and suspend or revoke it, using `@thunderid/vue` |
+
 ## Contributing
 
 Please refer to the [Contributing Guide](https://thunderid.dev/community/overview) for the different ways to contribute to this project and the relevant guidelines.

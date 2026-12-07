@@ -1,0 +1,13 @@
+{
+  "name": "@thunderid/personal-agents-backend",
+  "private": true,
+  "type": "module",
+  "description": "Goodfind API that accepts ThunderID access tokens",
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env server.mjs",
+    "dev": "node --env-file-if-exists=../.env --watch server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

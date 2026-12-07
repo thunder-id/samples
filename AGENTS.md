@@ -15,10 +15,23 @@ Samples live at `<area>/<sample>`, exactly two levels deep:
 | `self-service` | Apps where a signed-in user manages their own account | `<app>-<platform>` | `self-service/myaccount-react` |
 | `management` | Apps where an administrator manages an organization's ThunderID resources | `<app>-<platform>` | `management/admin-react` |
 | `b2b` | Apps that serve many business customers, each one an organization | `<app>-<platform>` | `b2b/wayfinder-enterprise-nextjs` |
+| `agent-id` | Apps where AI agents get identities of their own and act for users | `<app>[-<platform>]` | `agent-id/personal-agents` |
 
-Name a sample in lowercase kebab case, ending with the platform it is built on. The same app on
-another platform is a sibling with its own suffix, such as `self-service/myaccount-vue`, never a
-nested folder. Sample names are unique across areas: the banner and the release zip are named
+Name a sample in lowercase kebab case. Judge whether it needs the platform suffix by the
+sample's purpose:
+
+- A sample that shows how to use ThunderID on a platform, such as a quickstart, an integration,
+  or an app that could be built again on another platform, ends with the platform it is built
+  on. The same app on another platform is a sibling with its own suffix, such as
+  `self-service/myaccount-vue`, never a nested folder.
+- A sample that demonstrates a scenario or a ThunderID capability end to end, where the
+  platform is incidental to the point and the sample is not meant to have per-platform
+  siblings, can leave the platform out, such as `agent-id/personal-agents`.
+
+When reviewing a new sample, check its purpose before asking for a platform suffix, and accept
+a name without one when the suffix would not tell a reader anything about what the sample shows.
+
+Sample names are unique across areas: the banner and the release zip are named
 after the sample alone (`myaccount-react.png`, `thunderid-myaccount-react-sample-v1.0.0.zip`).
 An npm sample's `package.json` is named `@thunderid/<sample>-sample`, and the apps inside a
 multi-app sample `@thunderid/<sample>-<app>`, such as `@thunderid/bff-react-express-client`.
@@ -70,7 +83,8 @@ a sample's banner matches the banner of the SDK it uses. Install it with
 `npx skills add thunder-id/thunderid --skill repo-banner` and follow it to add an entry, render
 the PNG and reference it from the README. A sample entry uses the sample's path as its `name`,
 such as `quickstarts/quickstart-react`, and one of these as its `eyebrow`, matching its area:
-`Quickstart`, `Integration`, `Pattern`, `Self-service sample`, `Management sample`, `B2B sample`.
+`Quickstart`, `Integration`, `Pattern`, `Self-service sample`, `Management sample`, `B2B sample`,
+`Agents sample`.
 
 ## Sample README structure
 
