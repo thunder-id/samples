@@ -36,12 +36,12 @@ on a pull request.
 
 | Working on… | Read |
 |---|---|
-| Adding a sample, or creating or updating a README banner | [.agent/skills/sample-banner/SKILL.md](.agent/skills/sample-banner/SKILL.md) |
+| Adding a sample, or creating or updating a README banner | The [repo-banner skill](https://github.com/thunder-id/thunderid/blob/main/.agent/skills/repo-banner/SKILL.md) in `thunder-id/thunderid` |
 
 ## Adding a sample
 
 - Put it under the area it belongs to and give it a `README.md` that follows the structure
-  below. Follow the sample-banner skill to render its banner.
+  below. Add its banner to `.github/banners.json` and render it. See [Banners](#banners).
 - Depend on the latest published SDK release, never a workspace or local path. See
   [SDK versions](#sdk-versions).
 - Add a row to its area's table under `## Samples` in the root `README.md`, in alphabetical
@@ -65,13 +65,27 @@ on a pull request.
   with `client/` and `server/`, keeps a root `package.json` that lists them as npm workspaces,
   with one `package-lock.json` beside it, so CI installs, lints, and builds them together.
 
+## Banners
+
+Every sample README, and the root README, opens with a banner. The banners are listed in
+[.github/banners.json](.github/banners.json) and rendered to `.github/assets/banners/`, one PNG
+per sample, named after the sample alone.
+
+The design and the renderer are not in this repository. They are the
+[repo-banner skill](https://github.com/thunder-id/thunderid/blob/main/.agent/skills/repo-banner/SKILL.md) in `thunder-id/thunderid`, which every ThunderID repository shares, so
+a sample's banner matches the banner of the SDK it uses. Install it with
+`npx skills add thunder-id/thunderid --skill repo-banner` and follow it to add an entry, render
+the PNG and reference it from the README. A sample entry uses the sample's path as its `name`,
+such as `quickstarts/quickstart-react`, and one of these as its `eyebrow`, matching its area:
+`Quickstart`, `Integration`, `Pattern`, `Self-service sample`, `Management sample`, `B2B sample`.
+
 ## Sample README structure
 
 Every sample README uses the same sections, in this order. Copy an existing README of the same
 kind (for example `quickstarts/quickstart-react/README.md` for a web app, `quickstarts/quickstart-android/README.md`
 for a mobile app) and adapt it rather than starting from scratch.
 
-1. The banner image, then a blank line. See the sample-banner skill.
+1. The banner image, then a blank line. See [Banners](#banners).
 2. `# <Title>`, matching the banner's alt text, such as `ThunderID React Quickstart` or
    `ThunderID Admin Sample`.
 3. An intro of one or two paragraphs: what the app does, and the SDK or package it uses, linked.

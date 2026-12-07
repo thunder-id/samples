@@ -16,9 +16,12 @@
     "vue": "^3.5.13"
   },
   "overrides": {
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "node-forge": "^1.4.2",
-    "@nuxt/cli": "^4.0.3"
+    "@nuxt/cli": "^4.0.3",
+    "cross-spawn": "7.1.2",
+    "tar": "8.1.4",
+    "ws": "8.23.1"
   },
   "allowScripts": {
     "esbuild": true,

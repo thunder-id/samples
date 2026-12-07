@@ -22,7 +22,7 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "postcss": "8.5.23"
   },
   "allowScripts": {

@@ -19,7 +19,7 @@
     "@thunderid/react-router": "latest",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "react-router": "8.3.0"
+    "react-router": "8.5.3"
   },
   "devDependencies": {
     "@thunderid/eslint-plugin": "latest",
@@ -34,7 +34,8 @@
     "vite": "8.3.4"
   },
   "overrides": {
-    "dompurify": "3.4.17"
+    "dompurify": "3.5.1",
+    "cross-spawn": "7.1.2"
   },
   "allowScripts": {
     "unrs-resolver": true,
