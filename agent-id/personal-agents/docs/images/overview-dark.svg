@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="The customer owns their AI assistant. 1: the assistant registers itself and its public key with ThunderID. 2: the assistant opens, for the customer, the invite link ThunderID returned to it. 3: the customer signs in and approves the assistant. 4: the customer signs in and consents. 5: the assistant gets a token, proving itself with its own key. 6: the assistant calls the Goodfind API with a token whose sub is the owner and whose act is the agent. 7: the shop asks ThunderID whether the token is still active. 8: the customer or the shop administrator can suspend the assistant." font-family="-apple-system, 'Segoe UI', Inter, system-ui, sans-serif">
+<defs>
+<marker id="m-owner" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0883e"/></marker>
+<marker id="m-agent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+<marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+<marker id="m-shop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9ccc65"/></marker>
+<marker id="m-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f778ba"/></marker>
+<marker id="m-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker>
+</defs>
+<path d="M180 192 L180 328" fill="none" stroke="#8b949e" stroke-width="2.5" stroke-dasharray="6 6"/>
+<text x="196" y="265" font-size="15" font-weight="400" text-anchor="start" fill="#8b949e">owns</text>
+<path d="M1080 132 L1080 328" fill="none" stroke="#8b949e" stroke-width="2.5" stroke-dasharray="6 6"/>
+<rect x="60" y="40" width="240" height="150" rx="14" fill="#161b22" stroke="#f0883e" stroke-width="2"/>
+<text x="84" y="76" font-size="12" font-weight="700" letter-spacing="1.5" fill="#f0883e">OWNER</text>
+<text x="84" y="106" font-size="22" font-weight="700" fill="#e6edf3">Customer</text>
+<text x="84" y="134" font-size="15" fill="#8b949e">Goodfind customer</text>
+<rect x="520" y="30" width="290" height="170" rx="14" fill="#0b2a52" stroke="#58a6ff" stroke-width="2"/>
+<text x="544" y="66" font-size="12" font-weight="700" letter-spacing="1.5" fill="#58a6ff">OPEN-SOURCE IAM STACK</text>
+<text x="544" y="96" font-size="22" font-weight="700" fill="#e6edf3">ThunderID</text>
+<text x="544" y="124" font-size="15" fill="#8b949e">identities, consent, revocation</text>
+<rect x="960" y="40" width="200" height="90" rx="14" fill="#161b22" stroke="#9ccc65" stroke-width="2"/>
+<text x="984" y="76" font-size="12" font-weight="700" letter-spacing="1.5" fill="#9ccc65">GOODFIND</text>
+<text x="984" y="106" font-size="22" font-weight="700" fill="#e6edf3">Administrator</text>
+<rect x="60" y="330" width="240" height="150" rx="14" fill="#161b22" stroke="#2dd4bf" stroke-width="2"/>
+<text x="84" y="366" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2dd4bf">PERSONAL AGENT</text>
+<text x="84" y="396" font-size="22" font-weight="700" fill="#e6edf3">AI assistant</text>
+<text x="84" y="424" font-size="15" fill="#8b949e">its own key pair</text>
+<rect x="880" y="330" width="280" height="150" rx="14" fill="#161b22" stroke="#9ccc65" stroke-width="2"/>
+<text x="904" y="366" font-size="12" font-weight="700" letter-spacing="1.5" fill="#9ccc65">GOODFIND</text>
+<text x="904" y="396" font-size="22" font-weight="700" fill="#e6edf3">Shop API</text>
+<text x="904" y="424" font-size="15" fill="#8b949e">resource server</text>
+<path d="M262 330 L262 196" fill="none" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#m-agent)"/>
+<circle cx="262" cy="330" r="11" fill="#2dd4bf" stroke="#161b22" stroke-width="2"/>
+<text x="262" y="334.5" font-size="13" font-weight="700" text-anchor="middle" fill="#0d1117">2</text>
+<text x="280" y="258" font-size="15" font-weight="500" text-anchor="start" fill="#c9d1d9">opens the invite link</text>
+<text x="280" y="278" font-size="15" font-weight="500" text-anchor="start" fill="#c9d1d9">ThunderID returned</text>
+<path d="M300 114 L516 114" fill="none" stroke="#f0883e" stroke-width="2.5" marker-end="url(#m-owner)"/>
+<circle cx="300" cy="114" r="11" fill="#f0883e" stroke="#161b22" stroke-width="2"/>
+<text x="300" y="118.5" font-size="13" font-weight="700" text-anchor="middle" fill="#0d1117">3</text>
+<text x="320" y="104" font-size="15" font-weight="500" text-anchor="start" fill="#c9d1d9">signs in and approves it</text>
+<path d="M300 154 L516 154" fill="none" stroke="#f0883e" stroke-width="2.5" marker-end="url(#m-owner)"/>
+<circle cx="300" cy="154" r="11" fill="#f0883e" stroke="#161b22" stroke-width="2"/>
+<text x="300" y="158.5" font-size="13" font-weight="700" text-anchor="middle" fill="#0d1117">4</text>
+<text x="320" y="144" font-size="15" font-weight="500" text-anchor="start" fill="#c9d1d9">signs in and consents</text>
+<circle cx="332" cy="180" r="11" fill="#f778ba" stroke="#161b22" stroke-width="2"/>
+<text x="332" y="184.5" font-size="13" font-weight="700" text-anchor="middle" fill="#0d1117">8</text>
+<text x="350" y="185" font-size="15" font-weight="600" text-anchor="start" fill="#f778ba">can suspend it</text>
+<path d="M300 372 L600 372 L600 204" fill="none" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#m-agent)"/>
+<circle cx="300" cy="372" r="11" fill="#2dd4bf" stroke="#161b22" stroke-width="2"/>
+<text x="300" y="376.5" font-size="13" font-weight="700" text-anchor="middle" fill="#0d1117">1</text>
+<text x="320" y="362" font-size="15" font-weight="500" text-anchor="start" fill="#c9d1d9">registers itself and its key</text>
+<rect x="320" y="382" width="201" height="24" rx="5" fill="#1c2a44"/>
+<text x="328" y="398.5" font-size="13" font-family="ui-monospace, Menlo, monospace" fill="#c9d8f0">self registration flow</text>
+<path d="M700 200 L700 424 L304 424" fill="none" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#m-blue)"/>
+<circle cx="700" cy="200" r="11" fill="#58a6ff" stroke="#161b22" stroke-width="2"/>
+<text x="700" y="204.5" font-size="13" font-weight="700" text-anchor="middle" fill="#0d1117">5</text>
+<text x="320" y="448" font-size="15" font-weight="500" text-anchor="start" fill="#c9d1d9">gets a token, proving itself with its own key</text>
+<rect x="716" y="220" width="108" height="24" rx="5" fill="#1c2a44"/>
+<text x="724" y="236.5" font-size="13" font-family="ui-monospace, Menlo, monospace" fill="#c9d8f0">code + PKCE</text>
+<rect x="716" y="252" width="142" height="24" rx="5" fill="#1c2a44"/>
+<text x="724" y="268.5" font-size="13" font-family="ui-monospace, Menlo, monospace" fill="#c9d8f0">private_key_jwt</text>
+<rect x="716" y="284" width="176" height="24" rx="5" fill="#1c2a44"/>
+<text x="724" y="300.5" font-size="13" font-family="ui-monospace, Menlo, monospace" fill="#c9d8f0">resource = shop API</text>
+<path d="M300 462 L876 462" fill="none" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#m-agent)"/>
+<circle cx="300" cy="462" r="11" fill="#2dd4bf" stroke="#161b22" stroke-width="2"/>
+<text x="300" y="466.5" font-size="13" font-weight="700" text-anchor="middle" fill="#0d1117">6</text>
+<text x="716" y="452" font-size="15" font-weight="500" text-anchor="start" fill="#c9d1d9">calls the shop</text>
+<rect x="320" y="476" width="218" height="24" rx="5" fill="#1c2a44"/>
+<text x="328" y="492.5" font-size="13" font-family="ui-monospace, Menlo, monospace" fill="#c9d8f0">sub = owner, act = agent</text>
+<path d="M1000 330 L1000 150 L814 150" fill="none" stroke="#8b949e" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#m-grey)"/>
+<circle cx="1000" cy="330" r="11" fill="#8b949e" stroke="#161b22" stroke-width="2"/>
+<text x="1000" y="334.5" font-size="13" font-weight="700" text-anchor="middle" fill="#0d1117">7</text>
+<text x="988" y="245" font-size="15" font-weight="500" text-anchor="end" fill="#c9d1d9">still active?</text>
+<path d="M960 85 L814 85" fill="none" stroke="#f778ba" stroke-width="2.5" marker-end="url(#m-pink)"/>
+<circle cx="960" cy="85" r="11" fill="#f778ba" stroke="#161b22" stroke-width="2"/>
+<text x="960" y="89.5" font-size="13" font-weight="700" text-anchor="middle" fill="#0d1117">8</text>
+<text x="830" y="74" font-size="15" font-weight="600" text-anchor="start" fill="#f778ba">can suspend it</text>
+</svg>

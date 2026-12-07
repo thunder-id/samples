@@ -93,5 +93,10 @@
     "path": "b2b/wayfinder-enterprise-nextjs",
     "emoji": "🧭",
     "title": "ThunderID Wayfinder Enterprise Sample"
+  },
+  {
+    "path": "agent-id/personal-agents",
+    "emoji": "🤖",
+    "title": "ThunderID Personal Agents Sample"
   }
 ]

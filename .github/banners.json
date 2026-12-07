@@ -160,6 +160,14 @@
       "title": "Wayfinder <accent>Enterprise</accent>",
       "desc": "A B2B travel app where companies sign up as organizations and plug in their own identity provider, built with @thunderid/nextjs.",
       "logo": "nextjs"
+    },
+    {
+      "name": "agent-id/personal-agents",
+      "alt": "ThunderID Personal Agents Sample",
+      "eyebrow": "Agents sample",
+      "title": "Personal <accent>Agents</accent>",
+      "desc": "Goodfind, an online shop where customers register their own AI assistant, which shops for them with only the access they approve.",
+      "logo": "thunderid"
     }
   ]
 }
