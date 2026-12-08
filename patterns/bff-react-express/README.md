@@ -48,7 +48,7 @@ The server is a few lines: `thunderID()` sets up the SDK, and `thunderIDBff()` f
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fpatterns%2Fbff-react-express&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=bff-react-express&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/patterns/bff-react-express my-app

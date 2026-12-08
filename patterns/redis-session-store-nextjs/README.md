@@ -21,7 +21,7 @@ You run two instances of the app against one Redis, the way a load-balanced depl
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fpatterns%2Fredis-session-store-nextjs&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=redis-session-store-nextjs&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/patterns/redis-session-store-nextjs my-app

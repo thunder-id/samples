@@ -10,18 +10,18 @@ The minimal app per platform that the [ThunderID docs](https://thunderid.dev) qu
 
 | Sample | Release | Description |
 |---|---|---|
-| [`quickstart-android`](quickstarts/quickstart-android) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-android/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-android&expanded=true) | Android (Jetpack Compose) app using the [ThunderID Android SDK](https://github.com/thunder-id/android-sdks) |
-| [`quickstart-browser`](quickstarts/quickstart-browser) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-browser/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-browser&expanded=true) | Framework-free JavaScript app using `@thunderid/browser` |
-| [`quickstart-express`](quickstarts/quickstart-express) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-express/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-express&expanded=true) | Express server app using `@thunderid/express` |
-| [`quickstart-flutter`](quickstarts/quickstart-flutter) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-flutter/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-flutter&expanded=true) | Flutter app using the [`thunderid_flutter`](https://pub.dev/packages/thunderid_flutter) package |
-| [`quickstart-ios`](quickstarts/quickstart-ios) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-ios/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-ios&expanded=true) | iOS (SwiftUI) app using the [ThunderID iOS SDK](https://github.com/thunder-id/ios-sdks) |
-| [`quickstart-nextjs`](quickstarts/quickstart-nextjs) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-nextjs/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-nextjs&expanded=true) | Next.js app using `@thunderid/nextjs` |
-| [`quickstart-nextjs-b2b`](quickstarts/quickstart-nextjs-b2b) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-nextjs-b2b/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-nextjs-b2b&expanded=true) | B2B Next.js app using `@thunderid/nextjs` |
-| [`quickstart-node`](quickstarts/quickstart-node) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-node/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-node&expanded=true) | Node.js service using `@thunderid/node` for machine-to-machine access |
-| [`quickstart-nuxt`](quickstarts/quickstart-nuxt) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-nuxt/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-nuxt&expanded=true) | Nuxt app using `@thunderid/nuxt` |
-| [`quickstart-react`](quickstarts/quickstart-react) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-react/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-react&expanded=true) | React app using `@thunderid/react` |
-| [`quickstart-react-b2b`](quickstarts/quickstart-react-b2b) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-react-b2b/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-react-b2b&expanded=true) | B2B React app using `@thunderid/react` |
-| [`quickstart-vue`](quickstarts/quickstart-vue) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/quickstarts/quickstart-vue/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-vue&expanded=true) | Vue app using `@thunderid/vue` |
+| [`quickstart-android`](quickstarts/quickstart-android) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-android/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-android&expanded=true) | Android (Jetpack Compose) app using the [ThunderID Android SDK](https://github.com/thunder-id/android-sdks) |
+| [`quickstart-browser`](quickstarts/quickstart-browser) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-browser/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-browser&expanded=true) | Framework-free JavaScript app using `@thunderid/browser` |
+| [`quickstart-express`](quickstarts/quickstart-express) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-express/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-express&expanded=true) | Express server app using `@thunderid/express` |
+| [`quickstart-flutter`](quickstarts/quickstart-flutter) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-flutter/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-flutter&expanded=true) | Flutter app using the [`thunderid_flutter`](https://pub.dev/packages/thunderid_flutter) package |
+| [`quickstart-ios`](quickstarts/quickstart-ios) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-ios/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-ios&expanded=true) | iOS (SwiftUI) app using the [ThunderID iOS SDK](https://github.com/thunder-id/ios-sdks) |
+| [`quickstart-nextjs`](quickstarts/quickstart-nextjs) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-nextjs/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-nextjs&expanded=true) | Next.js app using `@thunderid/nextjs` |
+| [`quickstart-nextjs-b2b`](quickstarts/quickstart-nextjs-b2b) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-nextjs-b2b/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-nextjs-b2b&expanded=true) | B2B Next.js app using `@thunderid/nextjs` |
+| [`quickstart-node`](quickstarts/quickstart-node) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-node/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-node&expanded=true) | Node.js service using `@thunderid/node` for machine-to-machine access |
+| [`quickstart-nuxt`](quickstarts/quickstart-nuxt) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-nuxt/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-nuxt&expanded=true) | Nuxt app using `@thunderid/nuxt` |
+| [`quickstart-react`](quickstarts/quickstart-react) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-react/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-react&expanded=true) | React app using `@thunderid/react` |
+| [`quickstart-react-b2b`](quickstarts/quickstart-react-b2b) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-react-b2b/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-react-b2b&expanded=true) | B2B React app using `@thunderid/react` |
+| [`quickstart-vue`](quickstarts/quickstart-vue) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*quickstart-vue/v*)](https://github.com/thunder-id/samples/releases?q=quickstart-vue&expanded=true) | Vue app using `@thunderid/vue` |
 
 ### Integrations
 
@@ -29,8 +29,8 @@ ThunderID used through a third-party library.
 
 | Sample | Release | Description |
 |---|---|---|
-| [`app-auth-flutter`](integrations/app-auth-flutter) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/integrations/app-auth-flutter/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fintegrations%2Fapp-auth-flutter&expanded=true) | Flutter sign-in with the `flutter_appauth` plugin |
-| [`better-auth-nextjs`](integrations/better-auth-nextjs) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/integrations/better-auth-nextjs/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fintegrations%2Fbetter-auth-nextjs&expanded=true) | Next.js sign-in with [Better Auth](https://better-auth.com) and the `@thunderid/better-auth` provider helper |
+| [`app-auth-flutter`](integrations/app-auth-flutter) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*app-auth-flutter/v*)](https://github.com/thunder-id/samples/releases?q=app-auth-flutter&expanded=true) | Flutter sign-in with the `flutter_appauth` plugin |
+| [`better-auth-nextjs`](integrations/better-auth-nextjs) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*better-auth-nextjs/v*)](https://github.com/thunder-id/samples/releases?q=better-auth-nextjs&expanded=true) | Next.js sign-in with [Better Auth](https://better-auth.com) and the `@thunderid/better-auth` provider helper |
 
 ### Patterns
 
@@ -38,8 +38,8 @@ Architectures that span more than one app.
 
 | Sample | Release | Description |
 |---|---|---|
-| [`bff-react-express`](patterns/bff-react-express) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/patterns/bff-react-express/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fpatterns%2Fbff-react-express&expanded=true) | React app that signs in through an Express Backend for Frontend, with back-channel logout |
-| [`redis-session-store-nextjs`](patterns/redis-session-store-nextjs) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/patterns/redis-session-store-nextjs/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fpatterns%2Fredis-session-store-nextjs&expanded=true) | Next.js instances that share sessions kept in Redis, with a session cookie that holds only a reference |
+| [`bff-react-express`](patterns/bff-react-express) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*bff-react-express/v*)](https://github.com/thunder-id/samples/releases?q=bff-react-express&expanded=true) | React app that signs in through an Express Backend for Frontend, with back-channel logout |
+| [`redis-session-store-nextjs`](patterns/redis-session-store-nextjs) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*redis-session-store-nextjs/v*)](https://github.com/thunder-id/samples/releases?q=redis-session-store-nextjs&expanded=true) | Next.js instances that share sessions kept in Redis, with a session cookie that holds only a reference |
 
 ### Self-service
 
@@ -47,7 +47,7 @@ Apps where a signed-in user manages their own account.
 
 | Sample | Release | Description |
 |---|---|---|
-| [`myaccount-react`](self-service/myaccount-react) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/self-service/myaccount-react/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fself-service%2Fmyaccount-react&expanded=true) | React account app for viewing and editing a profile and changing a password |
+| [`myaccount-react`](self-service/myaccount-react) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*myaccount-react/v*)](https://github.com/thunder-id/samples/releases?q=myaccount-react&expanded=true) | React account app for viewing and editing a profile and changing a password |
 
 ### Management
 
@@ -55,7 +55,7 @@ Apps where an administrator manages an organization's ThunderID resources.
 
 | Sample | Release | Description |
 |---|---|---|
-| [`admin-react`](management/admin-react) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/management/admin-react/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fmanagement%2Fadmin-react&expanded=true) | React admin app for managing users, groups, roles, applications, agents, flows, projects and organization units |
+| [`admin-react`](management/admin-react) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*admin-react/v*)](https://github.com/thunder-id/samples/releases?q=admin-react&expanded=true) | React admin app for managing users, groups, roles, applications, agents, flows, projects and organization units |
 
 ### B2B
 
@@ -63,7 +63,7 @@ Apps that serve many business customers, each one an organization of its own.
 
 | Sample | Release | Description |
 |---|---|---|
-| [`wayfinder-enterprise-nextjs`](b2b/wayfinder-enterprise-nextjs) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=sample/b2b/wayfinder-enterprise-nextjs/*)](https://github.com/thunder-id/samples/releases?q=sample%2Fb2b%2Fwayfinder-enterprise-nextjs&expanded=true) | Next.js travel management app where companies sign up as organizations, manage their team and plug in their own identity provider |
+| [`wayfinder-enterprise-nextjs`](b2b/wayfinder-enterprise-nextjs) | [![release](https://img.shields.io/github/v/release/thunder-id/samples?filter=*wayfinder-enterprise-nextjs/v*)](https://github.com/thunder-id/samples/releases?q=wayfinder-enterprise-nextjs&expanded=true) | Next.js travel management app where companies sign up as organizations, manage their team and plug in their own identity provider |
 
 ## Contributing
 

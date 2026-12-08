@@ -31,7 +31,7 @@ Default                         the Wayfinder Enterprise platform: owns the app,
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fb2b%2Fwayfinder-enterprise-nextjs&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=wayfinder-enterprise-nextjs&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/b2b/wayfinder-enterprise-nextjs my-app

@@ -11,7 +11,7 @@ A Vue 3 and Vite app that signs users in with the [ThunderID Vue SDK](https://ww
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-vue&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=quickstart-vue&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/quickstarts/quickstart-vue my-app

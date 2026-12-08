@@ -11,7 +11,7 @@ A Nuxt app that signs users in with the [ThunderID Nuxt SDK](https://www.npmjs.c
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-nuxt&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=quickstart-nuxt&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/quickstarts/quickstart-nuxt my-app

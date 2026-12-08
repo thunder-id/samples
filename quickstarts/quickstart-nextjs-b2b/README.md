@@ -19,7 +19,7 @@ A Next.js App Router app for a B2B SaaS product, built with the [ThunderID Next.
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-nextjs-b2b&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=quickstart-nextjs-b2b&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/quickstarts/quickstart-nextjs-b2b my-app

@@ -22,8 +22,7 @@ The top bar uses `SignInButton`, `UserDropdown`, `SignedIn`, and `SignedOut`.
 ## Get the sample
 
 Download the latest zip from the
-[releases](https://github.com/thunder-id/samples/releases?q=sample%2Fself-service%2Fmyaccount-react&expanded=true), or
-copy the source:
+[releases](https://github.com/thunder-id/samples/releases?q=myaccount-react&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/self-service/myaccount-react my-app

@@ -13,7 +13,7 @@ Better Auth does all the OAuth 2.0 and OIDC work; there is no ThunderID SDK in t
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fintegrations%2Fbetter-auth-nextjs&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=better-auth-nextjs&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/integrations/better-auth-nextjs my-app
