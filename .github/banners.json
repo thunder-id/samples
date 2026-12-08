@@ -130,6 +130,14 @@
       "logo": "react"
     },
     {
+      "name": "patterns/redis-session-store-nextjs",
+      "alt": "ThunderID Next.js Redis Session Store Sample",
+      "eyebrow": "Pattern",
+      "title": "Next.js <accent>+ Redis Sessions</accent>",
+      "desc": "Next.js instances that share sessions kept in Redis with @thunderid/nextjs, so the cookie holds only a reference and a session can end from the server.",
+      "logo": "nextjs"
+    },
+    {
       "name": "self-service/myaccount-react",
       "alt": "ThunderID My Account Sample",
       "eyebrow": "Self-service sample",
