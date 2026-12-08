@@ -23,14 +23,16 @@ after the sample alone (`myaccount-react.png`, `thunderid-myaccount-react-sample
 An npm sample's `package.json` is named `@thunderid/<sample>-sample`, and the apps inside a
 multi-app sample `@thunderid/<sample>-<app>`, such as `@thunderid/bff-react-express-client`.
 
-Each sample is released on its own, as a source zip tagged `sample/<area>/<sample>/v<version>`.
-The path is also the sample's ID outside this repository: the docs link to it, the docs'
-ecosystem releases feed and the Console's sample download look it up by it, and the SDK
-repositories' E2E suites copy the quickstarts by it. Renaming or moving a sample therefore
-needs matching changes in thunder-id/thunderid (`docs/`) and in the SDK repositories, and a
-release under the new path, since its earlier releases stay under the old tag.
-`.github/workflows/release.yml` builds the release and `pr-builder.yml` builds every sample
-on a pull request.
+Each sample is released on its own, as a source zip tagged `<sample>/v<version>`, such as
+`bff-react-express/v1.0.2`. Releases before the release pull request flow were tagged
+`sample/<area>/<sample>/v<version>`. The path is the sample's ID outside this repository: the
+docs link to it, the docs' ecosystem releases feed maps each tag back to it through
+`.github/samples.json`, the Console's sample download looks it up by it, and the SDK
+repositories' E2E suites copy the quickstarts by it. Moving a sample to another area therefore
+needs matching changes in thunder-id/thunderid (`docs/`) and in the SDK repositories, and
+renaming one also starts its releases under a new tag.
+`.github/workflows/release.yml` builds the release (see [Releases](#releases)) and
+`pr-builder.yml` builds every sample on a pull request.
 
 ## Where to look next
 
@@ -47,18 +49,9 @@ on a pull request.
 - Add a row to its area's table under `## Samples` in the root `README.md`, in alphabetical
   order. A new area gets its own `### <Area>` heading, a one-line description, and a
   table, in the same order as the Layout table above, and a row in that Layout table.
-- Add it to `.github/workflows/release.yml`, in the same pull request, so it can be released.
-  The workflow has no automatic discovery, so a sample left out of it never gets a release or
-  a download. Add all three, in the same order as the other samples:
-  - a `sample_<area>_<sample>` boolean input under `workflow_dispatch.inputs`, with every
-    hyphen turned into an underscore (`sample_self_service_myaccount_react`), described by its
-    path;
-  - the matching `sample_<area>_<sample>: ${{ github.event.inputs.sample_<area>_<sample> }}`
-    line in the **Plan Releases** step's `env`;
-  - an `add sample_<area>_<sample> '{"path":"<area>/<sample>","emoji":"…","title":"ThunderID … Sample"}'`
-    line in that step's script.
-
-  `workflow_dispatch` allows at most 25 inputs. Count them before adding one.
+- Add it to `.github/samples.json`, in the same pull request, so it can be released. A sample
+  left out of it never gets a release or a download. Each entry has the sample's `path`, an
+  `emoji` and a `title` (`ThunderID … Sample`), in the same order as the other samples.
 - Keep its manifest (`package.json`, `pubspec.yaml`, `settings.gradle.kts`, or
   `Package.swift`) at the sample root. The pull request builder finds samples by that file
   at exactly `<area>/<sample>/`. A sample made of several apps, such as a `patterns` sample
@@ -93,7 +86,7 @@ for a mobile app) and adapt it rather than starting from scratch.
 4. `## Prerequisites`: the runtime and tools with minimum versions, then a running ThunderID
    server, with `https://localhost:8090` as the default.
 5. `## Get the sample`: the releases link filtered to the sample
-   (`https://github.com/thunder-id/samples/releases?q=sample%2F<area>%2F<sample>&expanded=true`)
+   (`https://github.com/thunder-id/samples/releases?q=<sample>&expanded=true`)
    and `npx degit thunder-id/samples/<area>/<sample> my-app`.
 6. `## Configure`: creating the application in the Console, named by its Console template
    (**React**, **Next.js**, **JavaScript**, and so on), then copying the config template and a
@@ -166,6 +159,23 @@ Every pull request carries one label that says what kind of change it is. The `�
 - When a change mixes kinds, pick the label that matters most to someone using the sample.
 - Add the label when raising the pull request (`gh pr create --label "Type/Bug"`), or later with `gh pr edit <number> --add-label "Type/Bug"`.
 - If the check ran before the label was added, re-running it fails again, because it replays the original event. Remove and re-add the label to start a fresh run.
+
+## Releases
+
+Samples are released through a release pull request. After every merge to `main`, the release
+workflow opens or updates one pull request named `Release`. It holds the next version of every
+sample that changed, with its CHANGELOG entry. The label of each pull request that changed a sample
+sets its bump: `breaking change` is a major, `Type/New Feature` a minor, `Type/Bug` and
+`Type/Improvement` a patch, and `skip-changelog` releases nothing. Merging the release pull
+request tags each sample, packs its source zip and creates its GitHub release.
+
+- Never change a sample's version or `CHANGELOG.md` by hand. The `🔎 Release Check` fails if you
+  do, because the release workflow would release it on merge.
+- To change a bump, fix the pull request's label and run the 🚀 Release workflow by hand.
+- A release pull request with a major release needs two approvals.
+- The logic is in `.github/scripts/release.mjs`. It reads and writes each sample's version in its
+  own manifest: `package.json` (and `package-lock.json`), `pubspec.yaml`, `build.gradle.kts` or the
+  Xcode project. It also raises the build number, which Android and iOS need to accept an upgrade.
 
 ## Rules
 

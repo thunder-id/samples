@@ -5,7 +5,7 @@
 // grouping the pull requests by their `Type/*` label as configured in .github/release.yml (the same
 // format as the thunder-id/thunderid releases), but it knows nothing about samples: it lists every
 // pull request merged since the previous tag, whatever sample it changed. So this asks GitHub for
-// the notes since the sample's previous tag (`sample/<path>/v*`), keeps only the pull requests that
+// the notes since the sample's previous tag (`<sample>/v*`, or `sample/<path>/v*` before the release pull request flow), keeps only the pull requests that
 // changed files under the sample's directory, and drops the sections that end up empty.
 //
 // Usage: node release-notes.mjs <sample-path> <version> <out-file>
@@ -16,7 +16,7 @@
 
 import {execFileSync} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
-import {join} from 'node:path';
+import {basename, join} from 'node:path';
 
 const [samplePath, version, outFile] = process.argv.slice(2);
 if (!samplePath || !version || !outFile) {
@@ -27,7 +27,6 @@ if (!samplePath || !version || !outFile) {
 const repo = process.env.GITHUB_REPOSITORY;
 const target = process.env.GITHUB_REF_NAME;
 const dir = samplePath.replace(/\/+$/, '');
-const tag = `sample/${dir}/v${version}`;
 const PR_LINK = /\/pull\/(\d+)\s*$/;
 
 function gh(...args) {
@@ -38,10 +37,36 @@ function git(...args) {
   return execFileSync('git', args, {encoding: 'utf8'}).trim();
 }
 
+// A sample is tagged `<sample>/v<version>`, after its folder name, which is unique across areas
+// (`bff-react-express/v1.0.0`). Releases before the release pull request flow were tagged
+// `sample/<area>/<sample>/v<version>`; both are read, newest version first, and only the new form is
+// written.
+const tagOf = (path, version) => `${basename(path)}/v${version}`;
+
+function compareVersions(a, b) {
+  const [x, y] = [a, b].map((v) => v.split(/[.-]/).map((part) => (/^\d+$/.test(part) ? Number(part) : part)));
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) {
+    if (x[i] === y[i]) continue;
+    if (x[i] === undefined) return i === 3 ? 1 : -1;
+    if (y[i] === undefined) return i === 3 ? -1 : 1;
+    return typeof x[i] === 'number' && typeof y[i] === 'number' ? x[i] - y[i] : String(x[i]) < String(y[i]) ? -1 : 1;
+  }
+  return 0;
+}
+
+function tagsOf(path, {merged = false} = {}) {
+  const prefixes = [`${basename(path)}/v`, `sample/${path}/v`];
+  return git('tag', '--list', ...prefixes.map((prefix) => `${prefix}*`), ...(merged ? ['--merged', 'HEAD'] : []))
+    .split('\n')
+    .map((tag) => ({tag, version: tag.slice(tag.lastIndexOf('/v') + 2)}))
+    .filter(({tag}) => prefixes.some((prefix) => tag.startsWith(prefix)))
+    .sort((a, b) => compareVersions(b.version, a.version));
+}
+
+const tag = tagOf(dir, version);
+
 // The sample's newest tag other than the one being released, or none for its first release.
-const previous = git('tag', '--list', `sample/${dir}/v*`, '--sort=-v:refname')
-  .split('\n')
-  .find((t) => t && t !== tag);
+const previous = tagsOf(dir).find((entry) => entry.tag !== tag)?.tag;
 
 function touches(pr) {
   const files = gh('api', '--paginate', `repos/${repo}/pulls/${pr}/files`, '--jq', '.[].filename');

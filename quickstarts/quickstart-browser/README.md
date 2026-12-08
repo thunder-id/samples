@@ -11,7 +11,7 @@ A framework-free JavaScript app, built with Vite, that signs users in and out wi
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-browser&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=quickstart-browser&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/quickstarts/quickstart-browser my-app

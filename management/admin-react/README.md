@@ -55,7 +55,7 @@ The sample needs `@thunderid/react` 1.15.0 or later, the first release with the 
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fmanagement%2Fadmin-react&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=admin-react&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/management/admin-react my-app

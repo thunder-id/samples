@@ -11,7 +11,7 @@ A React and Vite app that signs users in with the [ThunderID React SDK](https://
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-react&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=quickstart-react&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/quickstarts/quickstart-react my-app

@@ -19,7 +19,7 @@ What the app does:
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fquickstarts%2Fquickstart-flutter&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=quickstart-flutter&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/quickstarts/quickstart-flutter my-app

@@ -12,7 +12,7 @@ A Flutter app that signs users in to ThunderID with [flutter_appauth](https://pu
 
 ## Get the sample
 
-Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=sample%2Fintegrations%2Fapp-auth-flutter&expanded=true), or copy the source:
+Download the latest zip from the [releases](https://github.com/thunder-id/samples/releases?q=app-auth-flutter&expanded=true), or copy the source:
 
 ```bash
 npx degit thunder-id/samples/integrations/app-auth-flutter my-app
