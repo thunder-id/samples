@@ -1,7 +1,7 @@
 {
   "name": "@thunderid/bff-react-express-sample",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "workspaces": [
     "client",
     "server"
