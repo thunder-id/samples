@@ -1,6 +1,6 @@
 # Guards the release pull request flow (see release.yml).
 #
-#   versions        Only a release pull request (`release/main` from this repository) may change a sample's
+#   versions        Only a release pull request (`release/main` from the automation bot's fork) may change a sample's
 #                   version or CHANGELOG.md. Anything else would be released on merge without a release pull
 #                   request.
 #   major-approval  A release pull request that raises a sample's major version needs two approvals. It is
@@ -45,8 +45,10 @@ jobs:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           BASE_REF: ${{ github.event.pull_request.base.ref }}
           SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          # The release pull request comes from the automation bot's fork, which only the bot can push to.
+          HEAD_OWNER: ${{ github.event.pull_request.head.repo.owner.login }}
         run: |
-          if [ "$SAME_REPO" = "true" ] && [ "$HEAD_REF" = "release/$BASE_REF" ]; then
+          if { [ "$SAME_REPO" = "true" ] || [ "$HEAD_OWNER" = "thunder-automation-bot" ]; } && [ "$HEAD_REF" = "release/$BASE_REF" ]; then
             echo "Release pull request: versions may change."
             exit 0
           fi

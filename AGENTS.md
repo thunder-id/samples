@@ -163,7 +163,8 @@ Every pull request carries one label that says what kind of change it is. The `ð
 ## Releases
 
 Samples are released through a release pull request. After every merge to `main`, the release
-workflow opens or updates one pull request named `Release`. It holds the next version of every
+workflow opens or updates one pull request, `[Release] [GitHub Action] [main] Release ThunderID
+Samples`, from the automation bot's fork. It holds the next version of every
 sample that changed, with its CHANGELOG entry. The label of each pull request that changed a sample
 sets its bump: `breaking change` is a major, `Type/New Feature` a minor, `Type/Bug` and
 `Type/Improvement` a patch, and `skip-changelog` releases nothing. Merging the release pull

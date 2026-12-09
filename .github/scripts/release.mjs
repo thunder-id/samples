@@ -10,9 +10,10 @@
 //                       is a major, `Type/New Feature` a minor, `Type/Bug` and `Type/Improvement` a
 //                       patch, and `skip-changelog` alone releases nothing. A pull request with none of
 //                       these counts as a patch, so an unlabelled change is never left out.
-//   pr [--dry-run]      Opens or updates the `release/main` pull request: sets each sample's version in
-//                       its own manifest, writes its CHANGELOG entry with the release-notes action's
-//                       script, commits as thunderid[bot] (signed off) and force-pushes. With nothing to
+//   pr [--dry-run]      Opens or updates the `release/main` pull request from the automation bot's fork
+//                       (RELEASE_FORK, from .github/actions/bot-fork): sets each sample's version in its
+//                       own manifest, writes its CHANGELOG entry with the release-notes action's script,
+//                       commits as the bot (signed off) and force-pushes. With nothing to
 //                       release it closes the open release pull request. --dry-run commits locally and
 //                       prints the pull request; it checks out `release/main`, so use a clean clone.
 //   pending             The samples whose version has no tag yet. That only happens once a release pull
@@ -42,8 +43,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const repo = process.env.GITHUB_REPOSITORY ?? 'thunder-id/samples';
 const branch = process.env.RELEASE_BRANCH ?? 'main';
 const releaseBranch = `release/${branch}`;
-const botName = process.env.RELEASE_GIT_USER_NAME ?? 'thunderid[bot]';
-const botEmail = process.env.RELEASE_GIT_USER_EMAIL ?? 'thunderid[bot]@users.noreply.thunderid.dev';
+// The automation bot, as its GitHub no-reply address, so its commits pass the DCO check. Its release branch lives in
+// its fork, because the organization's rules stop anyone updating or deleting a branch in this repository once it
+// is pushed. Without RELEASE_FORK (a local run) the branch is pushed to origin.
+const BOT_LOGIN = 'thunder-automation-bot';
+const botName = process.env.RELEASE_GIT_USER_NAME ?? BOT_LOGIN;
+const botEmail = process.env.RELEASE_GIT_USER_EMAIL ?? `272109929+${BOT_LOGIN}@users.noreply.github.com`;
+const fork = process.env.RELEASE_FORK ?? null;
+const headOwner = fork ? fork.split('/')[0] : repo.split('/')[0];
+const pushTo = fork ? `https://github.com/${fork}.git` : 'origin';
+const prTitle = (major) => `[Release] [GitHub Action] [${branch}] Release ThunderID Samples${major ? ' ⚠️ major' : ''}`;
 
 const BUMPS = ['none', 'patch', 'minor', 'major'];
 const BUMP_BY_LABEL = {
@@ -273,8 +282,8 @@ function changelogSection(path, version) {
 }
 
 function openReleasePr() {
-  const out = gh('pr', 'list', '--repo', repo, '--head', releaseBranch, '--base', branch, '--state', 'open', '--json', 'number');
-  return JSON.parse(out)[0]?.number ?? null;
+  const out = gh('pr', 'list', '--repo', repo, '--head', releaseBranch, '--base', branch, '--state', 'open', '--json', 'number,headRepositoryOwner');
+  return JSON.parse(out).find((pr) => pr.headRepositoryOwner?.login === headOwner)?.number ?? null;
 }
 
 // A sample that checks its own formatting (`npm run format:check`, as the PR Builder runs it) gets the files the
@@ -298,7 +307,8 @@ function releasePr(dryRun) {
     const number = openReleasePr();
     console.log(number === null ? 'Nothing to release.' : `Nothing to release. Closing #${number}.`);
     if (number !== null && !dryRun) {
-      gh('pr', 'close', String(number), '--repo', repo, '--delete-branch', '--comment', 'Nothing left to release.');
+      gh('pr', 'close', String(number), '--repo', repo, '--comment', 'Nothing left to release.');
+      if (fork) git('push', pushTo, '--delete', releaseBranch);
     }
     return;
   }
@@ -326,13 +336,13 @@ function releasePr(dryRun) {
   }
 
   const majors = next.filter((sample) => sample.bump === 'major');
-  const title = `Release${majors.length > 0 ? ' ⚠️ major' : ''}`;
+  const title = prTitle(majors.length > 0);
   git('add', ...files);
   run('git', [
     '-c', `user.name=${botName}`,
     '-c', `user.email=${botEmail}`,
     'commit',
-    '-m', 'Release',
+    '-m', prTitle(false),
     '-m', next.map((sample) => `- ${sample.path}@${sample.version}`).join('\n'),
     '-m', `Signed-off-by: ${botName} <${botEmail}>`,
   ]);
@@ -368,10 +378,10 @@ function releasePr(dryRun) {
     console.log(`--dry-run: committed to ${releaseBranch} locally. Pull request "${title}":\n\n${body}`);
     return;
   }
-  git('push', '--force', 'origin', `HEAD:refs/heads/${releaseBranch}`);
+  git('push', '--force', pushTo, `HEAD:refs/heads/${releaseBranch}`);
   const number = openReleasePr();
   if (number === null) {
-    gh('pr', 'create', '--repo', repo, '--base', branch, '--head', releaseBranch, '--title', title, '--body-file', bodyFile, '--label', 'skip-changelog');
+    gh('pr', 'create', '--repo', repo, '--base', branch, '--head', `${headOwner}:${releaseBranch}`, '--title', title, '--body-file', bodyFile, '--label', 'skip-changelog');
   } else {
     gh('pr', 'edit', String(number), '--repo', repo, '--title', title, '--body-file', bodyFile);
   }
