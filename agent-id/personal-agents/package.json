@@ -1,0 +1,27 @@
+{
+  "name": "@thunderid/personal-agents-sample",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Goodfind: customers connect their own AI assistant, with identity from ThunderID",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently --names backend,frontend --prefix-colors cyan,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "start": "concurrently --names backend,frontend --prefix-colors cyan,magenta \"npm start -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.5"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "core-js": false
+  }
+}
