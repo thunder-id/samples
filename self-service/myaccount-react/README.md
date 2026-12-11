@@ -3,14 +3,15 @@
 # ThunderID My Account Sample
 
 A React (Vite and TypeScript) app where signed-in users manage their own ThunderID account: view and edit their profile,
-and change their password. It is built with the self-service components of the
-[ThunderID React SDK](https://www.npmjs.com/package/@thunderid/react) (`@thunderid/react`).
+change their password, and manage the personal agents that act on their behalf. It is built with the self-service
+components of the [ThunderID React SDK](https://www.npmjs.com/package/@thunderid/react) (`@thunderid/react`).
 
-| Account page tab | SDK component      |
-| ---------------- | ------------------ |
-| Home             | `User`             |
-| Personal info    | `UserProfile`      |
-| Security         | `ChangeCredential` |
+| Account page tab | SDK component                               |
+| ---------------- | ------------------------------------------- |
+| Home             | `User`                                      |
+| Personal info    | `UserProfile`                               |
+| Agents           | `PersonalAgentList`, `PersonalAgentDetails` |
+| Security         | `ChangeCredential`                          |
 
 The top bar uses `SignInButton`, `UserDropdown`, `SignedIn`, and `SignedOut`.
 
@@ -53,6 +54,15 @@ npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173) and sign in. You land on the account page.
+
+## Personal agents
+
+The **Agents** tab lists the personal agents the signed-in user owns. Selecting one opens its details, where the user
+can edit its name, description, redirect URIs, and grant types, suspend it and lift that suspension, or delete it. The
+list also has an action to suspend all of them at once.
+
+This app does not create personal agents. A user registers one through an agent registration flow. Until they do, the
+tab shows an empty list.
 
 ## Add a self-service component
 

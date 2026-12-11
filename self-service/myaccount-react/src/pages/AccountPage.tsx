@@ -1,7 +1,15 @@
 // Copyright 2026 The ThunderID Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import {ChangeCredential, User, UserIcon, UserProfile} from '@thunderid/react';
+import {
+  ChangeCredential,
+  PersonalAgentDetails,
+  PersonalAgentList,
+  User,
+  UserIcon,
+  UserProfile,
+  type BasicAgent,
+} from '@thunderid/react';
 import {useState, type ComponentType, type ReactElement} from 'react';
 import {useSearchParams} from 'react-router';
 
@@ -47,6 +55,48 @@ function ShieldIcon(): ReactElement {
   );
 }
 
+function AgentIcon(): ReactElement {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="4" y="8" width="16" height="12" rx="3" />
+      <path d="M12 8V4" />
+      <circle cx="12" cy="3" r="1" />
+      <path d="M9 13v1" />
+      <path d="M15 13v1" />
+      <path d="M2 13v3" />
+      <path d="M22 13v3" />
+    </svg>
+  );
+}
+
+function BackIcon(): ReactElement {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M15 18l-6-6 6-6" />
+    </svg>
+  );
+}
+
 function ChevronIcon(): ReactElement {
   return (
     <svg
@@ -65,7 +115,7 @@ function ChevronIcon(): ReactElement {
   );
 }
 
-type Tab = 'home' | 'personal' | 'security';
+type Tab = 'home' | 'personal' | 'agents' | 'security';
 
 interface TabItem {
   id: Tab;
@@ -76,6 +126,7 @@ interface TabItem {
 const TABS: TabItem[] = [
   {id: 'home', label: 'Home', icon: HomeIcon},
   {id: 'personal', label: 'Personal info', icon: PersonIcon},
+  {id: 'agents', label: 'Agents', icon: AgentIcon},
   {id: 'security', label: 'Security', icon: ShieldIcon},
 ];
 
@@ -127,7 +178,7 @@ interface Tile {
   id: Tab;
   icon: ComponentType;
   // Each tone has a matching `account-tile-icon--<tone>` class in App.css.
-  tone: 'blue' | 'green';
+  tone: 'blue' | 'green' | 'purple';
   title: string;
   description: string;
 }
@@ -139,6 +190,13 @@ const TILES: Tile[] = [
     tone: 'blue',
     title: 'Personal info',
     description: 'Name, email, phone, and profile photo',
+  },
+  {
+    id: 'agents',
+    icon: AgentIcon,
+    tone: 'purple',
+    title: 'Agents',
+    description: 'AI agents that act on your behalf',
   },
   {id: 'security', icon: ShieldIcon, tone: 'green', title: 'Security', description: 'Password and other credentials'},
 ];
@@ -152,6 +210,8 @@ export default function AccountPage(): ReactElement {
   // The URL is the source of truth, so browser back/forward also switch tabs.
   const requestedTab: string | null = searchParams.get('tab');
   const tab: Tab = isTab(requestedTab) ? requestedTab : 'home';
+  // The agent open on the Agents tab, if any. Without one, the tab lists the agents.
+  const agentId: string | null = tab === 'agents' ? searchParams.get('agent') : null;
 
   const selectTab = (id: Tab): void => {
     setSearchParams(id === 'home' ? {} : {tab: id});
@@ -227,6 +287,36 @@ export default function AccountPage(): ReactElement {
               </div>
             </>
           )}
+
+          {tab === 'agents' &&
+            (agentId ? (
+              <>
+                <button type="button" className="account-back-link" onClick={() => selectTab('agents')}>
+                  <BackIcon />
+                  All agents
+                </button>
+                <PersonalAgentDetails
+                  agentId={agentId}
+                  editable
+                  suspendable
+                  deletable
+                  onDeleted={() => selectTab('agents')}
+                />
+              </>
+            ) : (
+              <>
+                <h2 className="account-content-title">Agents</h2>
+                <p className="account-content-subtitle">
+                  Manage the personal agents that act on your behalf. Suspend an agent to stop it from acting for you.
+                </p>
+                <PersonalAgentList
+                  title=""
+                  description=""
+                  suspendable
+                  onSelect={(agent: BasicAgent) => setSearchParams({tab: 'agents', agent: agent.id})}
+                />
+              </>
+            ))}
         </div>
       </main>
     </div>

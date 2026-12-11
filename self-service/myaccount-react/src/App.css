@@ -462,6 +462,11 @@
   color: #10b981;
 }
 
+.account-tile-icon--purple {
+  background: rgba(139, 92, 246, 0.12);
+  color: #8b5cf6;
+}
+
 .account-tile-title {
   font-size: 15px;
   font-weight: 600;
@@ -473,6 +478,26 @@
   font-size: 12.5px;
   color: var(--color-muted);
   line-height: 1.5;
+}
+
+.account-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  margin-bottom: 20px;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.account-back-link:hover {
+  opacity: 0.8;
 }
 
 .account-security-list {

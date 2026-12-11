@@ -5,6 +5,7 @@ Playwright suite for [`self-service/myaccount-react`](../../../../self-service/m
 - A signed-in user lands on the account page
 - Profile edits on the Personal info tab are saved
 - A password change on the Security tab takes effect and can be reverted, and the form stays disabled until both values match
+- The Agents tab lists the user's personal agent, which can be suspended, unsuspended and deleted (skipped on a server without the personal agent self-service API)
 - Sign-out
 
 ## Run
