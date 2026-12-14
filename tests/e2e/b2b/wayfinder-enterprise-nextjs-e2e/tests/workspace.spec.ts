@@ -4,7 +4,8 @@
 /**
  * b2b/wayfinder-enterprise-nextjs - a company registers, its first admin lands in the admin
  * workspace, reads the company's team through the app's company-scoped management proxy
- * (/api/admin), and signs out. Every run registers a new company; it stays on the server.
+ * (/api/admin), signs out, and signs in again with the password. Every run registers a new company;
+ * it stays on the server.
  *
  * Needs the sample's defaultResourceServer server config (its tokens carry the Wayfinder
  * permissions only through it), so it cannot run with E2E_SKIP_SERVER_CONFIGS=true.
@@ -41,9 +42,15 @@ test.describe('b2b/wayfinder-enterprise-nextjs - Company workspace', () => {
     await expect(page.getByText(company.username).first()).toBeVisible({timeout: Timeouts.REDIRECT});
   });
 
-  test('TC003: signs out of the workspace', async ({wayfinderPage}) => {
+  test('TC003: signing out ends the session, and the password signs the admin in again', async ({wayfinderPage}) => {
     await wayfinderPage.logout();
     await wayfinderPage.goto(appUrl);
     await wayfinderPage.verifyLoggedOut();
+
+    // The sign-in session ended with the sign-out, so the Gate asks for credentials again.
+    await wayfinderPage.clickSignInButton();
+    await wayfinderPage.verifyLoginPageLoaded();
+    await wayfinderPage.login(company.username, company.password);
+    await wayfinderPage.verifyAdminWorkspace(company.name);
   });
 });
