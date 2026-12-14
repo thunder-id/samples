@@ -29,7 +29,9 @@ export async function createDefaultOuUser(type: string, attributes: Record<strin
   return (await response.json()) as ApiUser;
 }
 
-/** Shares a user into every organization unit beneath its own, present and future. */
-export async function shareUserWithAllChildUnits(userId: string): Promise<void> {
-  await sendOk('POST', `/users/${userId}/sharing-policies`, {childUnits: {mode: 'all'}});
+/** Shares a user into the given organization units beneath its own. */
+export async function shareUserWithUnits(userId: string, ouIds: string[]): Promise<void> {
+  await sendOk('POST', `/users/${userId}/sharing-policies`, {
+    childUnits: {mode: 'selected', units: ouIds.map((ouId) => ({ouId, reach: 'unit'}))},
+  });
 }
