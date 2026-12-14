@@ -7,7 +7,7 @@
  * The company sign-up and company picker that the B2B samples' own flows render on the ThunderID
  * Gate (quickstart-react-b2b, quickstart-nextjs-b2b and wayfinder-enterprise-nextjs, each in its
  * thunderid-config/thunderid-config.yaml). The prompts carry the same labels in all three, so one
- * page object drives them. The quickstarts' flows also offer enterprise SSO.
+ * page object drives them, enterprise SSO included.
  */
 
 import {randomBytes} from 'node:crypto';
