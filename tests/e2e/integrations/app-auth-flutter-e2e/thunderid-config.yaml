@@ -19,7 +19,7 @@ assertion:
 loginConsent:
   validityPeriod: 0
 allowedUserTypes:
-  - Person
+  - {{.PERSON_USER_TYPE}}
 inboundAuthConfig:
   - type: oauth2
     config:

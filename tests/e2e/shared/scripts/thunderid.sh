@@ -15,14 +15,18 @@
 #   thunderid.sh token                      Print an admin access token.
 #   thunderid.sh import <yaml> [env-file]   POST /import a declarative config, with the variables
 #                                           of a KEY=VALUE env file (a JSON array value stays an
-#                                           array). Upserts, so re-running is safe.
-#   thunderid.sh ensure-user <user> <pass>  Create a Person user unless the username exists.
+#                                           array) and PERSON_USER_TYPE, the server's key for the
+#                                           person user type. Upserts, so re-running is safe.
+#   thunderid.sh ensure-user <user> <pass>  Create a person user unless the username exists.
 #
 # Environment:
 #   SERVER_URL         Where the server is reachable (default https://localhost:8090)
 #   ADMIN_USERNAME     Admin user (default admin)
 #   ADMIN_PASSWORD     Admin password (default admin)
 #   ADMIN_TOKEN        Reuse this admin token instead of minting one
+#   E2E_MANAGEMENT_API_KEY
+#                      Optional. Sent as the import's API-Key header: a server built from ThunderID
+#                      main takes server configs, such as cors, only from its management API key
 #   THUNDERID_VERSION  Release to run, without the leading "v" (default: latest release)
 #   INSTALL_DIR        Where to unpack the release (default tests/e2e/.thunderid-server)
 #   GITHUB_TOKEN       Optional. Authenticates the latest-release lookup against the API rate limit
@@ -260,19 +264,33 @@ env_file_to_json() {
         | from_entries'
 }
 
+# The built-in person user type, as JSON. A server built from ThunderID main keys user types by
+# handle (person); ThunderID 1.1.1, the latest release, keys them by name (Person).
+person_user_type() {
+    local token="$1" type
+    type=$(curl -sk "$SERVER_URL/user-types?limit=100" -H "Authorization: Bearer $token" |
+        jq -c 'first(.types[] | select(.handle == "person" or .name == "Person")) // empty')
+    [ -n "$type" ] || { echo "ERROR: no person user type." >&2; exit 1; }
+    echo "$type"
+}
+
 import_config() {
     local yaml="$1" env_file="${2:-}"
     require curl jq
     [ -f "$yaml" ] || { echo "ERROR: no config at $yaml" >&2; exit 1; }
-    local token variables response status
+    local token person variables response status
+    local api_key=()
     token=$(mint_admin_token)
-    variables=$(env_file_to_json "$env_file")
+    person=$(person_user_type "$token" | jq -r '.handle // .name')
+    variables=$(env_file_to_json "$env_file" | jq -c --arg person "$person" '{PERSON_USER_TYPE: $person} + .')
+    [ -n "${E2E_MANAGEMENT_API_KEY:-}" ] && api_key=(-H "API-Key: $E2E_MANAGEMENT_API_KEY")
     echo "==> Importing $yaml" >&2
     response=$(mktemp)
     status=$(jq -n --rawfile content "$yaml" --argjson variables "$variables" \
         '{content: $content, variables: $variables, options: {upsert: true}}' |
         curl -sk -o "$response" -w "%{http_code}" -X POST "$SERVER_URL/import" \
-            -H "Authorization: Bearer $token" -H "Content-Type: application/json" -d @-)
+            -H "Authorization: Bearer $token" ${api_key[@]+"${api_key[@]}"} \
+            -H "Content-Type: application/json" -d @-)
     if [ "$status" != "200" ] || [ "$(jq -r '.summary.failed // 1' "$response")" != "0" ]; then
         echo "ERROR: import of $yaml failed (HTTP $status):" >&2
         cat "$response" >&2
@@ -285,7 +303,7 @@ import_config() {
 ensure_user() {
     local username="$1" password="$2"
     require curl jq
-    local token filter existing ou_id created
+    local token filter existing person ou_id type created
     token=$(mint_admin_token)
     # The filter grammar accepts exactly one `attribute eq "value"` clause.
     filter=$(printf 'username eq "%s"' "$username" | jq -sRr @uri)
@@ -294,13 +312,13 @@ ensure_user() {
         echo "==> User '$username' already exists" >&2
         return 0
     fi
-    ou_id=$(curl -sk "$SERVER_URL/user-types?limit=100" -H "Authorization: Bearer $token" |
-        jq -r '.types[] | select(.name == "Person") | .ouId')
-    [ -n "$ou_id" ] && [ "$ou_id" != "null" ] || { echo "ERROR: no Person user type." >&2; exit 1; }
+    person=$(person_user_type "$token")
+    ou_id=$(jq -r '.ouId' <<<"$person")
+    type=$(jq -r '.handle // .name' <<<"$person")
     created=$(curl -sk -X POST "$SERVER_URL/users" \
         -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
-        -d "$(jq -n --arg u "$username" --arg p "$password" --arg ou "$ou_id" \
-            '{ouId: $ou, type: "Person", attributes: {username: $u, password: $p,
+        -d "$(jq -n --arg u "$username" --arg p "$password" --arg ou "$ou_id" --arg type "$type" \
+            '{ouId: $ou, type: $type, attributes: {username: $u, password: $p,
               email: ($u + "@example.com"), given_name: "E2E", family_name: "User"}}')")
     [ -n "$(jq -r '.id // empty' <<<"$created")" ] || { echo "ERROR: user creation failed: $created" >&2; exit 1; }
     echo "==> Created user '$username'" >&2
@@ -314,5 +332,5 @@ case "${1:-}" in
     token) mint_admin_token ;;
     import) [ $# -ge 2 ] || { echo "usage: $0 import <yaml> [env-file]" >&2; exit 2; }; import_config "$2" "${3:-}" ;;
     ensure-user) [ $# -eq 3 ] || { echo "usage: $0 ensure-user <user> <pass>" >&2; exit 2; }; ensure_user "$2" "$3" ;;
-    *) sed -n '5,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2 ;;
+    *) sed -n '5,32p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac
