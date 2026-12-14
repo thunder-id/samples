@@ -7,7 +7,7 @@
  * The company sign-up and company picker that the B2B samples' own flows render on the ThunderID
  * Gate (quickstart-react-b2b, quickstart-nextjs-b2b and wayfinder-enterprise-nextjs, each in its
  * thunderid-config/thunderid-config.yaml). The prompts carry the same labels in all three, so one
- * page object drives them.
+ * page object drives them. The quickstarts' flows also offer enterprise SSO.
  */
 
 import {randomBytes} from 'node:crypto';
@@ -69,6 +69,23 @@ export class B2BGatePage extends GateLoginPage {
     // The flows ask for the user type's remaining attributes only when a required one is missing.
     const more = this.page.getByRole('button', {name: /^Continue$/});
     if (await more.isVisible({timeout: 3000}).catch(() => false)) await more.click();
+  }
+
+  /** From the sign-in prompt, starts enterprise SSO for the company with the given handle. */
+  async signInWithEnterpriseSso(handle: string): Promise<void> {
+    await this.verifyLoginPageLoaded();
+    await this.click('Sign in with enterprise SSO');
+    await this.fill('Organization handle', handle);
+    await this.click(/^Continue$/);
+  }
+
+  /** On the sign-in page of the tests' OpenID Connect provider (shared/utils/oidc-provider), signs in. */
+  async signInAtIdentityProvider(email: string): Promise<void> {
+    await expect(this.page.getByRole('heading', {name: 'E2E identity provider'})).toBeVisible({
+      timeout: Timeouts.REDIRECT,
+    });
+    await this.fill('Email', email);
+    await this.click('Sign in');
   }
 
   /** On the "Choose your company" prompt, picks a company by name and continues. */

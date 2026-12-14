@@ -17,7 +17,8 @@ tests/e2e/
 │   ├── playwright.ts         The shared Playwright config and the sample web server
 │   ├── setup/                Global setup: import the configs, create the test users (idempotent)
 │   ├── pages/                Gate sign-in, the SDK sample pages, B2B company sign-up
-│   └── utils/                Admin token, API requests, users, organization units, JWT
+│   └── utils/                Admin token, API requests, users, organization units, JWT, and a
+│                             minimal OpenID Connect provider for the enterprise SSO tests
 └── <area>/<sample>-e2e/      One suite per sample, mirroring its path in this repository
 ```
 
