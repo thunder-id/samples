@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+backend/data/
+backend/agent/.keys/
+backend/agent/.state/
