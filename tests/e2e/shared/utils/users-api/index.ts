@@ -6,7 +6,7 @@
  */
 
 import {send, sendOk} from '../api-request/index.ts';
-import {findUserTypeByName} from '../user-types-api/index.ts';
+import {findPersonUserType, findUserType, userTypeKey} from '../user-types-api/index.ts';
 
 export interface ApiUser {
   attributes?: Record<string, unknown>;
@@ -22,13 +22,16 @@ export async function findUserByUsername(username: string): Promise<ApiUser | un
   return (users ?? []).find((candidate) => candidate.attributes?.username === username);
 }
 
-/** Create a user directly through the API, bypassing any UI. */
-export async function createUser(attributes: Record<string, unknown>, type = 'Person'): Promise<ApiUser> {
-  const userType = await findUserTypeByName(type);
+/**
+ * Create a user directly through the API, bypassing any UI. `type` is a user type's key; without
+ * one, the user is a person.
+ */
+export async function createUser(attributes: Record<string, unknown>, type?: string): Promise<ApiUser> {
+  const userType = type ? await findUserType(type) : await findPersonUserType();
   if (!userType) {
     throw new Error(`GET /user-types returned no "${type}" user type`);
   }
-  const response = await sendOk('POST', '/users', {attributes, ouId: userType.ouId, type: userType.name});
+  const response = await sendOk('POST', '/users', {attributes, ouId: userType.ouId, type: userTypeKey(userType)});
   return (await response.json()) as ApiUser;
 }
 
@@ -48,7 +51,7 @@ export async function setUserPassword(username: string, password: string): Promi
 }
 
 /**
- * Makes sure a Person user with this username exists and signs in with this password. Creates it
+ * Makes sure a person user with this username exists and signs in with this password. Creates it
  * when missing; otherwise resets the password, which an interrupted change-credential test can
  * leave changed. Safe to run against a server a previous run already provisioned.
  */

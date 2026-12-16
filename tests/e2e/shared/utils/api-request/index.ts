@@ -16,7 +16,12 @@ export function serverUrl(): string {
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 /** Authenticated call against the server. Returns the response as is, non-2xx included. */
-export async function send(method: Method, path: string, data?: unknown): Promise<Response> {
+export async function send(
+  method: Method,
+  path: string,
+  data?: unknown,
+  headers: Record<string, string> = {},
+): Promise<Response> {
   const token = await getAdminToken();
   return fetch(`${serverUrl()}${path}`, {
     body: data === undefined ? undefined : JSON.stringify(data),
@@ -24,14 +29,20 @@ export async function send(method: Method, path: string, data?: unknown): Promis
     headers: {
       Authorization: `Bearer ${token}`,
       ...(data === undefined ? {} : {'Content-Type': 'application/json'}),
+      ...headers,
     },
     method,
   } as RequestInit);
 }
 
 /** Same as `send`, but a non-2xx becomes an error carrying the status and response body. */
-export async function sendOk(method: Method, path: string, data?: unknown): Promise<Response> {
-  const response = await send(method, path, data);
+export async function sendOk(
+  method: Method,
+  path: string,
+  data?: unknown,
+  headers: Record<string, string> = {},
+): Promise<Response> {
+  const response = await send(method, path, data, headers);
   if (!response.ok) {
     throw new Error(`${method} ${path} failed (${response.status}): ${await response.text()}`);
   }

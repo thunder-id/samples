@@ -49,7 +49,7 @@ The ports are where each suite serves its sample. Most are distinct, so those su
 
 - Node.js 22.18 or later, and npm
 - Bash, `curl`, `jq`, `openssl` and `unzip`, for the server script
-- A ThunderID server at `https://localhost:8090` (override with `SERVER_URL`), with the admin account `admin` / `admin` (override with `ADMIN_USERNAME` and `ADMIN_PASSWORD`). The B2B suites (`quickstart-react-b2b`, `quickstart-nextjs-b2b`, `wayfinder-enterprise-nextjs`) need a server newer than ThunderID 1.1.1: their samples use features such as the `org` permission.
+- A ThunderID server at `https://localhost:8090` (override with `SERVER_URL`), with the admin account `admin` / `admin` (override with `ADMIN_USERNAME` and `ADMIN_PASSWORD`). The B2B suites (`quickstart-react-b2b`, `quickstart-nextjs-b2b`, `wayfinder-enterprise-nextjs`) need a server newer than ThunderID 1.1.1: their samples use features such as the `org` permission. A server built from ThunderID main takes server configs, such as `cors`, only from its management API key: set `server.security.management_api_key_hash` in its `deployment.yaml` to the SHA-256 digest of a key (`printf '%s' "$KEY" | shasum -a 256`), and `E2E_MANAGEMENT_API_KEY` to the key.
 
 ## Start a server
 
@@ -84,6 +84,7 @@ A suite's global setup imports what its app needs (`shared/thunderid-config/samp
 | `ADMIN_TOKEN`                              | unset                              | Use this admin token instead of minting one                                                                                 |
 | `TEST_USER_USERNAME`, `TEST_USER_PASSWORD` | `e2e-test-user`, `E2ePassword@123` | The shared test user                                                                                                        |
 | `E2E_SKIP_SERVER_CONFIGS`                  | unset                              | `true` leaves server-wide settings (`defaultResourceServer`) out of the B2B samples' imports, for a server other people use |
+| `E2E_MANAGEMENT_API_KEY`                   | unset                              | The management API key every import sends. A server built from ThunderID main takes server configs only from it             |
 | `E2E_REUSE_SERVER`                         | unset                              | `true` reuses an app already listening on the suite's port instead of failing                                               |
 | `E2E_APP_LOGS`                             | unset                              | `true` prints the sample's output                                                                                           |
 | `E2E_WORKERS`                              | `2`                                | Parallel Playwright workers. Kept low because the server's SQLite store can refuse racing authorization code exchanges      |
