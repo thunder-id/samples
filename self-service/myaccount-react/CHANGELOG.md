@@ -1,3 +1,12 @@
+## 1.1.0
+
+### 🚀 Features
+
+- Add personal agent self-service to the My Account sample by @sajitha-tj in
+  https://github.com/thunder-id/samples/pull/50
+
+**Full Changelog**: https://github.com/thunder-id/samples/compare/myaccount-react/v1.0.2...myaccount-react/v1.1.0
+
 ## 1.0.2
 
 ### ✨ Improvements
